@@ -74,126 +74,90 @@ export default function HomePage() {
     <div className="space-y-20 pb-8">
       {/* Editorial Hero */}
       <section className="relative pt-10 sm:pt-14 pb-6 px-4 sm:px-6 lg:px-8">
-        <div className="max-w-7xl mx-auto">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
-            <motion.div
-              initial={{ opacity: 0, y: 18 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.55 }}
-              className="lg:col-span-6 space-y-7"
+        <div className="max-w-4xl mx-auto">
+          <motion.div
+            initial={{ opacity: 0, y: 18 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.55 }}
+            className="flex flex-col items-center text-center space-y-7"
+          >
+            <div className="inline-flex flex-wrap items-center justify-center gap-2 px-3.5 py-1.5 rounded-full bg-[#E7EFEA] border border-[#C6D9CF] text-[#1F5445] text-xs font-semibold tracking-wide">
+              <Sparkles className="w-3.5 h-3.5 text-[#C86442]" />
+              KOUSHAL MELA · CULMINATING EVENT SHOWCASE
+            </div>
+
+            <h1 className="font-serif-display text-4xl sm:text-5xl xl:text-[3.75rem] font-semibold leading-[1.06] tracking-tight text-[#17312A]">
+              Your family’s warm, living{' '}
+              <span className="italic text-[#2B6A5B]">Health Handbook.</span>
+            </h1>
+
+            <p className="text-base sm:text-lg text-[#4A6058] leading-relaxed max-w-2xl">
+              Built for everyday home care, classroom learning, and quick emergencies. Explore
+              step-by-step first-aid guides, nutrition wisdom, an interactive medicine cabinet
+              checklist, family wellness logs, and a live class quiz.
+            </p>
+
+            {/* Quick Finder Search */}
+            <form
+              onSubmit={handleSearch}
+              className="flex items-center gap-2 p-1.5 pl-4 rounded-full bg-white border border-[#D8CEBC] shadow-card w-full max-w-xl focus-within:border-[#2B6A5B] focus-within:ring-2 focus-within:ring-[#2B6A5B]/15 transition-all"
             >
-              <div className="inline-flex flex-wrap items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#E7EFEA] border border-[#C6D9CF] text-[#1F5445] text-xs font-semibold tracking-wide">
-                <Sparkles className="w-3.5 h-3.5 text-[#C86442]" />
-                KOUSHAL MELA · CULMINATING EVENT SHOWCASE
-              </div>
-
-              <h1 className="font-serif-display text-4xl sm:text-5xl xl:text-[3.75rem] font-semibold leading-[1.06] tracking-tight text-[#17312A]">
-                Your family’s warm, living{' '}
-                <span className="italic text-[#2B6A5B]">Health Handbook.</span>
-              </h1>
-
-              <p className="text-base sm:text-lg text-[#4A6058] leading-relaxed max-w-xl">
-                Built for everyday home care, classroom learning, and quick emergencies. Explore
-                step-by-step first-aid guides, nutrition wisdom, an interactive medicine cabinet
-                checklist, family wellness logs, and a live class quiz.
-              </p>
-
-              {/* Quick Finder Search */}
-              <form
-                onSubmit={handleSearch}
-                className="flex items-center gap-2 p-1.5 pl-4 rounded-full bg-white border border-[#D8CEBC] shadow-card max-w-xl focus-within:border-[#2B6A5B] focus-within:ring-2 focus-within:ring-[#2B6A5B]/15 transition-all"
+              <Search className="w-4.5 h-4.5 text-[#6D827A] shrink-0" />
+              <input
+                type="text"
+                value={searchTerm}
+                onChange={(e) => setSearchTerm(e.target.value)}
+                placeholder="Find guidance… e.g. fever, burns, sleep, hydration"
+                className="flex-1 bg-transparent text-sm sm:text-base text-[#17312A] placeholder:text-[#7E8F88] focus:outline-none min-w-0 py-1.5"
+              />
+              <button
+                type="submit"
+                className="px-5 py-2.5 rounded-full bg-[#17312A] hover:bg-[#2B6A5B] text-white text-sm font-semibold transition-colors shrink-0"
               >
-                <Search className="w-4.5 h-4.5 text-[#6D827A] shrink-0" />
-                <input
-                  type="text"
-                  value={searchTerm}
-                  onChange={(e) => setSearchTerm(e.target.value)}
-                  placeholder="Find guidance… e.g. fever, burns, sleep, hydration"
-                  className="flex-1 bg-transparent text-sm sm:text-base text-[#17312A] placeholder:text-[#7E8F88] focus:outline-none min-w-0 py-1.5"
-                />
-                <button
-                  type="submit"
-                  className="px-5 py-2.5 rounded-full bg-[#17312A] hover:bg-[#2B6A5B] text-white text-sm font-semibold transition-colors shrink-0"
-                >
-                  Search
-                </button>
-              </form>
+                Search
+              </button>
+            </form>
 
-              <div className="flex flex-wrap items-center gap-2">
-                <span className="text-xs font-medium text-[#6C7F78]">Quick find:</span>
-                {QUICK_SYMPTOMS.map((item) => (
-                  <Link
-                    key={item.label}
-                    to={`/handbook?q=${encodeURIComponent(item.query)}`}
-                    className="text-xs font-medium px-3 py-1 rounded-full bg-[#F1ECE2] hover:bg-[#E7EFEA] text-[#355249] border border-[#E0D8C9] transition-colors"
-                  >
-                    {item.label}
-                  </Link>
-                ))}
-              </div>
-
-              <div className="flex flex-wrap items-center gap-3 pt-1">
+            <div className="flex flex-wrap items-center justify-center gap-2">
+              <span className="text-xs font-medium text-[#6C7F78]">Quick find:</span>
+              {QUICK_SYMPTOMS.map((item) => (
                 <Link
-                  to="/handbook"
-                  className="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-[#17312A] hover:bg-[#2B6A5B] text-white text-sm font-semibold shadow-sm transition-colors"
+                  key={item.label}
+                  to={`/handbook?q=${encodeURIComponent(item.query)}`}
+                  className="text-xs font-medium px-3 py-1 rounded-full bg-[#F1ECE2] hover:bg-[#E7EFEA] text-[#355249] border border-[#E0D8C9] transition-colors"
                 >
-                  <BookOpen className="w-4 h-4" />
-                  Read Handbook
-                  <ArrowRight className="w-4 h-4" />
+                  {item.label}
                 </Link>
-                <button
-                  type="button"
-                  onClick={() => chapters.length > 0 && setPresentOpen(true)}
-                  disabled={chapters.length === 0}
-                  className="inline-flex items-center gap-2 px-5 py-3 rounded-full bg-white hover:bg-[#E7EFEA] border border-[#D8CEBC] text-[#17312A] text-sm font-semibold transition-colors disabled:opacity-50"
-                >
-                  <MonitorPlay className="w-4 h-4 text-[#C86442]" />
-                  Class Presentation Mode
-                </button>
-              </div>
-            </motion.div>
+              ))}
+            </div>
 
-            {/* Editorial Visual Collage */}
-            <motion.div
-              initial={{ opacity: 0, scale: 0.97 }}
-              animate={{ opacity: 1, scale: 1 }}
-              transition={{ duration: 0.6, delay: 0.1 }}
-              className="lg:col-span-6 relative"
-            >
-              <div className="relative rounded-[2.25rem] overflow-hidden border border-[#DED5C5] shadow-card-hover aspect-[4/3] bg-[#EAE4D8]">
-                <img
-                  src="/images/hero-family.jpg"
-                  alt="Healthy family preparing nutritious food together in a sunlit kitchen"
-                  className="w-full h-full object-cover"
-                />
-                <div className="absolute inset-0 bg-gradient-to-t from-[#122620]/65 via-[#122620]/10 to-transparent" />
-                <div className="absolute bottom-5 left-5 right-5 flex flex-wrap items-end justify-between gap-4">
-                  <div className="bg-[#FAF7F2]/95 backdrop-blur-md rounded-2xl px-4 py-3 border border-white/80 shadow-lg max-w-xs">
-                    <div className="text-[11px] font-semibold uppercase tracking-[0.12em] text-[#C86442]">
-                      First-Aid Kit Readiness
-                    </div>
-                    <div className="flex items-baseline gap-2 mt-0.5">
-                      <span className="font-serif-display text-3xl font-semibold text-[#17312A] tabular-nums">
-                        {summary ? `${summary.kit_readiness}%` : '—'}
-                      </span>
-                      <span className="text-xs text-[#4A6058]">
-                        {summary
-                          ? `${summary.kit_stocked} of ${summary.kit_total} stocked`
-                          : 'Loading kit status'}
-                      </span>
-                    </div>
-                  </div>
-                  <Link
-                    to="/contacts"
-                    className="inline-flex items-center gap-2 px-4 py-2.5 rounded-2xl bg-[#C86442] text-white text-xs font-semibold shadow-lg hover:bg-[#B25232] transition-colors"
-                  >
-                    <PhoneCall className="w-4 h-4" />
-                    Emergency: 112 / 108
-                  </Link>
-                </div>
-              </div>
-            </motion.div>
-          </div>
+            <div className="flex flex-wrap items-center justify-center gap-3 pt-1">
+              <Link
+                to="/handbook"
+                className="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-[#17312A] hover:bg-[#2B6A5B] text-white text-sm font-semibold shadow-sm transition-colors"
+              >
+                <BookOpen className="w-4 h-4" />
+                Read Handbook
+                <ArrowRight className="w-4 h-4" />
+              </Link>
+              <button
+                type="button"
+                onClick={() => chapters.length > 0 && setPresentOpen(true)}
+                disabled={chapters.length === 0}
+                className="inline-flex items-center gap-2 px-5 py-3 rounded-full bg-white hover:bg-[#E7EFEA] border border-[#D8CEBC] text-[#17312A] text-sm font-semibold transition-colors disabled:opacity-50"
+              >
+                <MonitorPlay className="w-4 h-4 text-[#C86442]" />
+                Class Presentation Mode
+              </button>
+              <Link
+                to="/contacts"
+                className="inline-flex items-center gap-2 px-5 py-3 rounded-full bg-[#C86442] text-white text-sm font-semibold shadow-sm hover:bg-[#B25232] transition-colors"
+              >
+                <PhoneCall className="w-4 h-4" />
+                Emergency: 112 / 108
+              </Link>
+            </div>
+          </motion.div>
         </div>
       </section>
 
