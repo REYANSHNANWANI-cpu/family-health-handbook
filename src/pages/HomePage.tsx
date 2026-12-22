@@ -83,7 +83,7 @@ export default function HomePage() {
           >
             <div className="inline-flex flex-wrap items-center justify-center gap-2 px-3.5 py-1.5 rounded-full bg-[#E7EFEA] border border-[#C6D9CF] text-[#1F5445] text-xs font-semibold tracking-wide">
               <Sparkles className="w-3.5 h-3.5 text-[#C86442]" />
-              KOUSHAL MELA · CULMINATING EVENT SHOWCASE
+              KAUSHAL MELA · CULMINATING EVENT SHOWCASE
             </div>
 
             <h1 className="font-serif-display text-4xl sm:text-5xl xl:text-[3.75rem] font-semibold leading-[1.06] tracking-tight text-[#17312A]">
@@ -332,7 +332,7 @@ export default function HomePage() {
               </h2>
               <p className="text-sm sm:text-base text-[#C4D7CF] leading-relaxed">
                 Every action saves directly to the live Supabase database — ideal for demonstrating
-                real full-stack interactivity during Koushal Mela.
+                real full-stack interactivity during Kaushal Mela.
               </p>
             </div>
             <div className="lg:col-span-7 grid grid-cols-1 sm:grid-cols-3 gap-4">
@@ -386,14 +386,14 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* Koushal Mela Health Pledges Preview */}
+      {/* Kaushal Mela Health Pledges Preview */}
       {notes.length > 0 && (
         <section className="px-4 sm:px-6 lg:px-8">
           <div className="max-w-7xl mx-auto space-y-6">
             <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
               <div className="space-y-1.5">
                 <div className="text-xs font-semibold uppercase tracking-[0.14em] text-[#2B6A5B]">
-                  From Koushal Mela Visitors
+                  From Kaushal Mela Visitors
                 </div>
                 <h2 className="font-serif-display text-3xl font-semibold text-[#17312A]">
                   Recent health pledges & reflections

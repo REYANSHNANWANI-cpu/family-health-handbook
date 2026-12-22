@@ -33,7 +33,7 @@ export default function Layout({ children }: { children: ReactNode }) {
           <div className="flex items-center gap-2">
             <span className="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-full bg-[#C86442] text-white font-semibold tracking-wide text-[11px]">
               <HeartHandshake className="w-3 h-3" />
-              KOUSHAL MELA
+              KAUSHAL MELA
             </span>
             <span className="text-[#DCE6E1] hidden sm:inline">
               Culminating Event Showcase · Interactive Family Health Handbook
@@ -64,7 +64,7 @@ export default function Layout({ children }: { children: ReactNode }) {
                 Family Health Handbook
               </div>
               <div className="text-[11px] font-medium uppercase tracking-[0.12em] text-[#4A6058]">
-                Koushal Mela Edition
+                Kaushal Mela Edition
               </div>
             </div>
           </Link>
@@ -169,7 +169,7 @@ export default function Layout({ children }: { children: ReactNode }) {
                     Family Health Handbook
                   </div>
                   <div className="text-xs uppercase tracking-[0.14em] text-[#98B4A8]">
-                    Koushal Mela · Culminating Event
+                    Kaushal Mela · Culminating Event
                   </div>
                 </div>
               </div>
@@ -261,7 +261,7 @@ export default function Layout({ children }: { children: ReactNode }) {
 
           <div className="pt-7 flex flex-col sm:flex-row items-center justify-between gap-4">
             <div className="text-sm text-[#B9CCC4]">
-              © {new Date().getFullYear()} Koushal Mela — Family Health Handbook
+              © {new Date().getFullYear()} Kaushal Mela — Family Health Handbook
             </div>
             <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-[#24473D] border border-[#326154] text-sm font-semibold text-[#FAF7F2]">
               <span className="w-2 h-2 rounded-full bg-[#C86442]" />

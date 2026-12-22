@@ -51,7 +51,7 @@ export default function MelaHubPage() {
       setScores(quizRes.scores);
       setNotes(guestRes);
     } catch (err) {
-      setError(err instanceof Error ? err.message : 'Failed to load Koushal Mela hub.');
+      setError(err instanceof Error ? err.message : 'Failed to load Kaushal Mela hub.');
     } finally {
       setLoading(false);
     }
@@ -102,7 +102,7 @@ export default function MelaHubPage() {
         total_questions: questions.length,
       });
       setScoreSaved(true);
-      showToast('Your score is now live on the Koushal Mela leaderboard!');
+      showToast('Your score is now live on the Kaushal Mela leaderboard!');
       const quizRes = await api.getQuizData();
       setScores(quizRes.scores);
     } catch (err) {
@@ -127,7 +127,7 @@ export default function MelaHubPage() {
         note_type: noteType,
         message: message.trim(),
       });
-      showToast('Thank you! Your entry is now live on the Koushal Mela wall.');
+      showToast('Thank you! Your entry is now live on the Kaushal Mela wall.');
       setMessage('');
       const guestRes = await api.getGuestbook();
       setNotes(guestRes);
@@ -160,7 +160,7 @@ export default function MelaHubPage() {
           Interactive Classroom Showcase
         </div>
         <h1 className="font-serif-display text-4xl sm:text-5xl font-semibold text-[#17312A] leading-tight">
-          Koushal Mela Quiz & Pledge Wall
+          Kaushal Mela Quiz & Pledge Wall
         </h1>
         <p className="text-sm sm:text-base text-[#4A6058]">
           Invite classmates, teachers, and parents to test their Family Health IQ on the live
@@ -230,7 +230,7 @@ export default function MelaHubPage() {
               {!scoreSaved ? (
                 <form onSubmit={handleSaveScore} className="space-y-4">
                   <div className="text-sm font-semibold text-[#17312A]">
-                    Add your score to the Koushal Mela leaderboard:
+                    Add your score to the Kaushal Mela leaderboard:
                   </div>
                   <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
                     <input
@@ -453,7 +453,7 @@ export default function MelaHubPage() {
             className="lg:col-span-4 rounded-3xl bg-white border border-[#E0D8C9] p-6 shadow-card space-y-4"
           >
             <h3 className="font-serif-display text-xl font-semibold text-[#17312A]">
-              Sign the Koushal Mela wall
+              Sign the Kaushal Mela wall
             </h3>
             {noteError && (
               <div className="text-xs font-medium text-[#9F3D20] bg-[#FBECE7] border border-[#F0C6B7] rounded-xl px-3 py-2">
@@ -570,7 +570,7 @@ export default function MelaHubPage() {
             About This Culminating Project
           </div>
           <h3 className="font-serif-display text-2xl sm:text-3xl font-semibold text-[#17312A]">
-            Koushal Mela · Family Health Handbook
+            Kaushal Mela · Family Health Handbook
           </h3>
           <p className="text-sm text-[#3F5850] leading-relaxed">
             Designed and built to demonstrate practical health literacy alongside modern full-stack

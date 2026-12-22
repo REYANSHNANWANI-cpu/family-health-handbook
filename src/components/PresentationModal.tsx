@@ -147,7 +147,7 @@ export default function PresentationModal({
                     Best for: {chapter.age_focus}
                   </span>
                   <span className="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl bg-white/5 border border-white/10">
-                    Koushal Mela · Family Health Handbook
+                    Kaushal Mela · Family Health Handbook
                   </span>
                 </div>
               </div>
@@ -302,7 +302,7 @@ export default function PresentationModal({
               </ul>
               <div className="pt-2 text-sm text-[#FFC5B4] flex flex-wrap items-center justify-between gap-2">
                 <span>Call Emergency Services (112 / 108) if symptoms feel life-threatening.</span>
-                <span className="font-semibold text-white">Koushal Mela · Family Health Handbook</span>
+                <span className="font-semibold text-white">Kaushal Mela · Family Health Handbook</span>
               </div>
             </div>
           )}
